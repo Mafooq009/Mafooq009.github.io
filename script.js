@@ -8,6 +8,7 @@
   const sections = [...document.querySelectorAll("main section[id]")];
   const copyButton = document.querySelector(".copy-email");
   const copyStatus = document.querySelector(".copy-status");
+  const emailLink = document.querySelector(".email-link");
 
   const savedTheme = localStorage.getItem("portfolio-theme");
   const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -70,8 +71,18 @@
 
   sections.forEach((section) => sectionObserver.observe(section));
 
+  // Email addresses are assembled at runtime from split data attributes
+  // rather than sitting in the markup as plain text, to cut down on
+  // automated scraping of the address.
+  const buildEmail = (source) =>
+    source ? `${source.dataset.user}@${source.dataset.domain}` : "";
+
+  if (emailLink) {
+    emailLink.href = `mailto:${buildEmail(emailLink)}`;
+  }
+
   copyButton?.addEventListener("click", async () => {
-    const email = copyButton.dataset.email;
+    const email = buildEmail(copyButton);
     try {
       await navigator.clipboard.writeText(email);
       copyStatus.textContent = "Email copied.";

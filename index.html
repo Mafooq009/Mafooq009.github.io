@@ -2,6 +2,15 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("portfolio-theme");
+        var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Academic portfolio of Syed Mafooq Ul Hassan, PhD Candidate and Research Associate working on intelligent resource management across the cloud-edge-IoT continuum.">
   <meta name="author" content="Syed Mafooq Ul Hassan">
@@ -10,12 +19,59 @@
   <meta property="og:description" content="Research in cloud-edge-IoT computing, Kubernetes scheduling, multi-agent reinforcement learning, and intelligent resource management.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syedmafooqulhassan.com">
-  <meta property="og:image" content="https://syedmafooqulhassan.com/assets/social-preview.svg">
+  <meta property="og:image" content="https://syedmafooqulhassan.com/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Syed Mafooq Ul Hassan — PhD Candidate & Research Associate">
   <link rel="canonical" href="https://syedmafooqulhassan.com">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
   <link rel="stylesheet" href="styles.css">
   <title>Syed Mafooq Ul Hassan | PhD Candidate & Research Associate</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Syed Mafooq Ul Hassan",
+    "url": "https://syedmafooqulhassan.com",
+    "image": "https://syedmafooqulhassan.com/assets/profile.jpg",
+    "jobTitle": "PhD Candidate & Research Associate",
+    "description": "PhD Candidate and Research Associate developing intelligent and reproducible resource-management methods for the cloud-edge-IoT continuum.",
+    "worksFor": {
+      "@type": "CollegeOrUniversity",
+      "name": "Cyprus University of Technology",
+      "department": {
+        "@type": "Organization",
+        "name": "Data Intensive Computing Laboratory"
+      }
+    },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "University of Cyprus" },
+      { "@type": "CollegeOrUniversity", "name": "FAST National University" },
+      { "@type": "CollegeOrUniversity", "name": "Technological University Dublin" }
+    ],
+    "affiliation": {
+      "@type": "Organization",
+      "name": "HYPER-AI Project"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Limassol",
+      "addressCountry": "CY"
+    },
+    "sameAs": [
+      "https://scholar.google.com/citations?user=MGdj-zEAAAAJ&hl=en",
+      "https://github.com/Mafooq009",
+      "https://www.linkedin.com/in/mafooqulhassan"
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -40,6 +96,8 @@
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </div>
 
@@ -75,7 +133,7 @@
         <div class="hero-visual reveal" aria-label="Visual representation of the cloud-edge-IoT continuum">
           <div class="continuum-card">
             <div class="avatar-shell">
-              <img src="assets/profile.jpg" alt="Syed Mafooq Ul Hassan">
+              <img src="assets/profile.jpg" alt="Syed Mafooq Ul Hassan" width="480" height="600" loading="eager" decoding="async">
             </div>
             <div class="status-pill"><span></span> Based in Limassol, Cyprus</div>
             <div class="network-map" aria-hidden="true">
@@ -439,8 +497,8 @@
           <p>I am open to academic collaboration and conversations around cloud-continuum orchestration, Kubernetes simulation, and intelligent scheduling.</p>
         </div>
         <div class="contact-actions">
-          <a class="button primary" href="mailto:syedmafooqul.shah@cut.ac.cy">Email me</a>
-          <button class="button secondary copy-email" type="button" data-email="syedmafooqul.shah@cut.ac.cy">Copy email</button>
+          <a class="button primary email-link" href="#" data-user="syedmafooqul.shah" data-domain="cut.ac.cy">Email me</a>
+          <button class="button secondary copy-email" type="button" data-user="syedmafooqul.shah" data-domain="cut.ac.cy">Copy email</button>
           <span class="copy-status" role="status" aria-live="polite"></span>
         </div>
       </div>

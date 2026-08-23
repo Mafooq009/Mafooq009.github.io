@@ -11,7 +11,8 @@ This is a static academic portfolio designed for GitHub Pages and the custom dom
 - `script.js` — mobile navigation, theme toggle, active section, animations, and email copying
 - `CNAME` — preserves the custom domain on GitHub Pages
 - `.nojekyll` — tells GitHub Pages to serve files directly
-- `assets/` — favicon, social preview, profile placeholder, CV PDF, and CV LaTeX source
+- `assets/` — favicon (SVG + ICO + PNG sizes), social preview / Open Graph image, profile placeholder, profile photo, CV PDF, and CV LaTeX source
+- `404.html` — custom not-found page for GitHub Pages
 
 ## Replace the placeholder image
 

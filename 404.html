@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("portfolio-theme");
+        var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b6b66">
+  <title>Page not found | Syed Mafooq Ul Hassan</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .not-found {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .not-found h1 {
+      margin: 0 0 18px;
+      font-size: clamp(3rem, 9vw, 6rem);
+      letter-spacing: -0.06em;
+    }
+
+    .not-found p {
+      max-width: 480px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="not-found container">
+    <div>
+      <p class="eyebrow">404</p>
+      <h1>Page not found</h1>
+      <p>The page you're looking for doesn't exist or may have moved. Let's get you back to the portfolio.</p>
+      <a class="button primary" href="/">Back to home</a>
+    </div>
+  </main>
+</body>
+</html>
