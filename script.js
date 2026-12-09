@@ -32,16 +32,25 @@
   const closeMenu = () => {
     navLinks.classList.remove("open");
     menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
     document.body.classList.remove("menu-open");
   };
 
   menuToggle.addEventListener("click", () => {
     const isOpen = navLinks.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
     document.body.classList.toggle("menu-open", isOpen);
   });
 
   navAnchors.forEach((link) => link.addEventListener("click", closeMenu));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
 
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
@@ -97,6 +106,6 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 980) closeMenu();
+    if (window.innerWidth > 1100) closeMenu();
   });
 })();

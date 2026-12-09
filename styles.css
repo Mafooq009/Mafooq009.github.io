@@ -43,6 +43,18 @@ body {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.65;
   text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
+}
+
+/* Allow grid and flex children to shrink with the viewport. */
+.hero-grid > *,
+.two-column > *,
+.education-grid > *,
+.contact-card > *,
+.publication > *,
+.timeline-item > *,
+.footer-grid > * {
+  min-width: 0;
 }
 
 body.menu-open {
@@ -201,8 +213,8 @@ button {
 }
 
 .theme-toggle {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   display: grid;
   flex: 0 0 auto;
   place-items: center;
@@ -216,7 +228,8 @@ button {
 .menu-toggle {
   display: none;
   width: 44px;
-  height: 42px;
+  height: 44px;
+  flex-shrink: 0;
   padding: 9px;
   border-radius: 12px;
 }
@@ -409,11 +422,13 @@ button {
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 700;
+  max-width: calc(100% - 250px);
 }
 
 .status-pill span {
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #2bb673;
   box-shadow: 0 0 0 5px rgba(43, 182, 115, 0.12);
@@ -463,14 +478,13 @@ button {
   font-size: 0.91rem;
 }
 
-.cloud-node { top: 5%; left: 8%; }
-.edge-node { top: 37%; right: 7%; }
-.iot-node { bottom: 3%; left: 12%; }
+.cloud-node { top: 0; left: 0; }
+.edge-node { top: 0; right: 0; }
+.iot-node { bottom: 0; left: 0; }
 .ai-node {
-  top: 32%;
-  left: 36%;
+  bottom: 0;
+  right: 0;
   border-color: color-mix(in srgb, var(--accent) 66%, var(--line));
-  transform: scale(1.08);
 }
 
 .network-line {
@@ -481,9 +495,9 @@ button {
   transform-origin: left;
 }
 
-.line-one { width: 230px; top: 92px; left: 105px; transform: rotate(28deg); }
-.line-two { width: 230px; top: 190px; left: 114px; transform: rotate(-30deg); }
-.line-three { width: 190px; top: 188px; left: 222px; transform: rotate(28deg); }
+.line-one { width: calc(100% - 112px); top: 43px; left: 56px; }
+.line-two { width: calc(100% - 112px); bottom: 43px; left: 56px; }
+.line-three { width: 2px; height: calc(100% - 86px); top: 43px; left: 50%; }
 
 .visual-caption {
   position: absolute;
@@ -1015,25 +1029,30 @@ button {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 980px) {
+@media (max-width: 1100px) {
   .menu-toggle {
     display: block;
   }
 
   .nav-links {
-    position: fixed;
-    inset: 77px 0 auto;
+    position: absolute;
+    inset: 100% 0 auto;
     max-height: 0;
     overflow: hidden;
     display: grid;
     gap: 0;
     border-bottom: 1px solid var(--line);
     background: var(--bg);
-    transition: max-height 260ms ease;
+    visibility: hidden;
+    overscroll-behavior: contain;
+    transition: max-height 260ms ease, visibility 260ms;
   }
 
   .nav-links.open {
-    max-height: 460px;
+    max-height: calc(100vh - 77px);
+    max-height: calc(100dvh - 77px);
+    overflow-y: auto;
+    visibility: visible;
   }
 
   .nav-links a {
@@ -1123,7 +1142,9 @@ button {
   }
 
   .hero h1 {
-    font-size: clamp(3.15rem, 15vw, 5rem);
+    font-size: clamp(2.6rem, 13vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
   }
 
   .hero-actions .button {
@@ -1131,24 +1152,83 @@ button {
   }
 
   .continuum-card {
-    min-height: 540px;
+    display: grid;
+    justify-items: center;
+    gap: 24px;
+    min-height: 0;
+    padding: 28px 20px;
+    border-radius: 24px;
   }
 
   .status-pill {
-    top: 42px;
-    right: 24px;
-    max-width: 190px;
+    position: static;
+    max-width: 100%;
+    text-align: center;
   }
 
   .avatar-shell {
-    top: 32px;
-    left: 24px;
-    width: 124px;
+    position: relative;
+    inset: auto;
+    width: 144px;
   }
 
   .network-map {
-    inset: 196px 16px 100px;
-    transform: scale(0.92);
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .node {
+    position: relative;
+    inset: auto;
+    width: auto;
+    min-width: 0;
+    min-height: 86px;
+    padding: 14px 10px;
+    text-align: center;
+    transform: none;
+  }
+
+  .network-line {
+    display: none;
+  }
+
+  .visual-caption {
+    position: static;
+    text-align: center;
+  }
+
+  .social-row {
+    gap: 8px 18px;
+  }
+
+  .social-row a,
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .info-card,
+  .project-card,
+  .project-card.featured,
+  .education-card,
+  .skill-group {
+    min-height: 0;
+    padding: 24px 20px;
+  }
+
+  .project-topline {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+
+  .section-heading {
+    margin-bottom: 32px;
   }
 
   .facts-grid,
@@ -1214,16 +1294,5 @@ button {
 
   .footer-links {
     justify-content: flex-start;
-  }
-}
-
-@media (max-width: 430px) {
-  .network-map {
-    transform: scale(0.78);
-    transform-origin: center;
-  }
-
-  .status-pill {
-    display: none;
   }
 }
