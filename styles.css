@@ -446,6 +446,8 @@ button {
 }
 
 .ai-halo {
+  fill: none;
+  stroke: var(--line);
   fill: color-mix(in srgb, var(--primary) 3%, transparent);
   stroke: color-mix(in srgb, var(--accent) 10%, transparent);
   stroke-width: 14;
